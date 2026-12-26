@@ -34,8 +34,8 @@ cause. Every function that runs from source was compared with the game, its refe
   [What you need](https://github.com/momusdigital/f4_decomp#what-you-need) says how to unpack each from Microsoft's own packages, and which variables to set.
 - `Fallout4.exe` 1.10.163 from your own copy, with plain code. It is checked first and never changed.
 
-The tools have been run on Linux with the compilers under Wine. They are written to run on Windows too, but that
-has not been tried yet. The executables were tested on Linux under Proton.
+The tools have been run on Linux with the compilers under Wine, and the executables were tested there under Proton. We have not tried Windows ourselves. One
+[report](https://github.com/momusdigital/f4_decomp_exe/issues/1) from Windows 11 with the GOG copy says the full build works and reaches the main menu.
 
 ## Get it
 
@@ -49,8 +49,9 @@ has not been tried yet. The executables were tested on Linux under Proton.
 The first run compiles about 27,000 files, which takes about 16 minutes with 16 jobs on a 24-core Linux machine and much longer on a small one; the object files are kept, so
 later runs take about a minute. It needs about 5 GB of free disk space and 16 GB of memory. It writes `.local/Fallout4_full.exe` and says how many
 functions run from source and which keep the game's code, and why.
-Of 269,826 functions in the source, 268,583 run from source. The other 1,243 match too, but keep the game's copy for a practical reason: 1,186 describe their
-exception clean-up differently from the game, 54 are too short for a jump, and 3 use their own address as a value. This tool builds the source as committed; for your own changes use the next one.
+Of 269,826 functions in the source, 269,657 run from source. The other 169 match too, but keep the game's copy for a practical reason: 112 describe their
+exception clean-up differently from the game, 54 are too short for a jump, and 3 use their own address as a value. With the GOG copy of the game one more keeps
+its own code: `0x1425b1870` returns another constant there. This tool builds the source as committed; for your own changes use the next one.
 
 ## Build one with your changes
 
