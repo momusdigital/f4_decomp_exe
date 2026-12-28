@@ -135,6 +135,17 @@ def changed_files(source):
     return [f for f in out if f.startswith(OWN_FILES)]
 
 
+def image_check_message(passed, need):
+    """Return the image-check message, with the common Steam DRM explanation when it fails."""
+    if passed >= need:
+        return 'custom_exe: image check passed'
+    message = 'custom_exe: this is not Fallout 4 1.10.163 with plain code; see README.md'
+    message += ('\nIf this is a Steam copy, it is usually DRM-wrapped (SteamStub) and its .text is encrypted '
+                'on disk; the tool needs a plaintext image (e.g. GOG/GOTY or another plaintext build). '
+                'See README.md.')
+    return message
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--image', required=True); ap.add_argument('--source', default=str(ROOT / 'decomp')); ap.add_argument('--out', default=str(ROOT / '.local/Fallout4_custom.exe'))
@@ -144,8 +155,9 @@ def main():
     sys.path.insert(0, str(source / 'tools')); global B, msvc; import build_and_match as B, compare_builds as P, msvc
     if Path(a.out).resolve() == Path(a.image).resolve(): raise Fail('--out is your own executable')
     image = B.Image(a.image); spec = json.loads((source / 'build/image_check.json').read_text())
-    if sum(hashlib.sha256(image.read(int(p['address'], 16), p['size'])).hexdigest() == p['sha256'] for p in spec['probes']) < spec['need']:
-        print('custom_exe: this is not Fallout 4 1.10.163 with plain code; see README.md'); return 3
+    passed = sum(hashlib.sha256(image.read(int(p['address'], 16), p['size'])).hexdigest() == p['sha256'] for p in spec['probes'])
+    if passed < spec['need']:
+        print(image_check_message(passed, spec['need'])); return 3
     move = set(Path(a.move).read_text().split()) if a.move else set(); edits = changed_files(source)
     if not edits and not move: raise Fail('nothing in %s differs from its commit: edit the source first' % source)
 

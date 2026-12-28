@@ -61,6 +61,10 @@ Edit the source in `decomp/`: a function's body in `src/`, or a header in `inclu
 It lists the functions that changed and writes `.local/Fallout4_custom.exe`. When something is wrong it says what and writes nothing. To go back to the
 original code, undo your edits in `decomp/` (`git -C decomp checkout .`).
 
+### Which executable works
+
+The tool needs a plaintext build of `Fallout4.exe` 1.10.163 from your own copy. In the reported Steam 1.10.163 build (depot 377162), the likely cause of the fingerprint mismatch is SteamStub DRM wrapping: the executable on disk appears to have an encrypted `.text`, so the fingerprint and code checks reject it. A fingerprint mismatch alone does not prove the cause; another version or a modified image could produce the same result, and the tool does not detect DRM specifically. That is the expected behaviour for the reported Steam copy, not a crash or a bug in the tool; the tool contains no decryption. Use a plaintext build from your own copy (for example the GOG release) or an image that is already plaintext. If the tool prints the Steam hint, do not report it as a crash; it is a hint to check which copy you have.
+
 ## Start it
 
 Put the new executable in a **copy** of your game folder in place of `Fallout4.exe` and start the game as usual, with Steam running. Keep your original
