@@ -61,6 +61,10 @@ Edit the source in `decomp/`: a function's body in `src/`, or a header in `inclu
 It lists the functions that changed and writes `.local/Fallout4_custom.exe`. When something is wrong it says what and writes nothing. To go back to the
 original code, undo your edits in `decomp/` (`git -C decomp checkout .`).
 
+### Which executable works
+
+The tool needs a plaintext build of `Fallout4.exe` 1.10.163 from your own copy. Steam's 1.10.163 depot, including depot 377162, is DRM-wrapped with SteamStub: the executable on disk has an encrypted `.text`, so the fingerprint and code checks reject it. That is the expected behaviour, not a crash or a bug in the tool; the tool contains no decryption. Use a plaintext build from your own copy (for example the GOG release) or an image that is already plaintext. If the tool prints the Steam hint, do not report it as a crash; it is telling you which copy it needs.
+
 ## Start it
 
 Put the new executable in a **copy** of your game folder in place of `Fallout4.exe` and start the game as usual, with Steam running. Keep your original
